@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Bangaram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;900&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<main id="app">
+  <!-- Stage 1: cinematic intro (text is drawn on the canvas from config.js) -->
+  <section class="stage" id="s1">
+    <div class="sub" id="introSub"></div>
+    <p class="hint top" id="soundHint"></p>
+    <div class="ring"><svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="prog" cx="22" cy="22" r="19"/></svg></div>
+  </section>
+
+  <!-- Stage 2: make a wish -->
+  <section class="stage" id="s2">
+    <div class="panel glass" id="panel">
+      <h2 id="wishHeading"></h2>
+      <textarea id="wishInput" rows="3" maxlength="140" aria-label="Your birthday wish"></textarea>
+      <button class="btn" id="wishNext" disabled></button>
+    </div>
+    <div class="env" id="env"></div>
+  </section>
+
+  <!-- Stage 3: candles + cake cutting -->
+  <section class="stage" id="s3">
+    <canvas id="cake"></canvas>
+    <p class="caption" id="cakeCaption"></p>
+    <button class="btn dock hidden" id="cakeNext"></button>
+  </section>
+
+  <!-- Stage 4: parchment -->
+  <section class="stage" id="s4">
+    <div class="scrollwrap">
+      <div class="roller"></div>
+      <div class="sheet" id="sheet"><div class="txt" id="scrollTxt"></div></div>
+      <div class="rollp" id="rollp"></div>
+      <div class="roller"></div>
+    </div>
+    <p class="hint bottom" id="scrollHint"></p>
+    <button class="btn dock" id="scrollNext" disabled></button>
+  </section>
+
+  <!-- Stage 5: finale -->
+  <section class="stage" id="s5">
+    <div class="card glass">
+      <p class="kicker" id="fHead"></p>
+      <h1 id="fName"></h1>
+      <p class="lbl" id="fLbl"></p>
+      <p class="wishtxt" id="fWish"></p>
+    </div>
+    <p class="hint bottom" id="fHint"></p>
+    <button class="btn dock" id="replay"></button>
+  </section>
+</main>
+
+<button id="mute" aria-label="Mute">🔊</button>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="config.js"></script>
+<script src="audio.js"></script>
+<script src="canvas-effects.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
